@@ -11,6 +11,7 @@ const helmet_1 = __importDefault(require("helmet"));
 const morgan_1 = __importDefault(require("morgan"));
 // ROUTE IMPORTS
 const dashboardRoutes_1 = __importDefault(require("./routes/dashboardRoutes"));
+const purchaseRoutes_1 = __importDefault(require("./routes/purchaseRoutes"));
 // CONFIGURATIONS
 dotenv_1.default.config();
 const app = (0, express_1.default)();
@@ -25,7 +26,8 @@ app.use((0, cors_1.default)());
 // app.get("/hello", (req, res) => {
 //     res.send("hello world");
 // });
-app.use("/dashboard", dashboardRoutes_1.default);
+app.use("/dashboard", dashboardRoutes_1.default); // http://localhost:8000/dashboard
+app.use("/purchases", purchaseRoutes_1.default); // http://localhost:8000/purchases
 // SERVER
 const port = process.env.PORT || 3001;
 app.listen(port, () => {

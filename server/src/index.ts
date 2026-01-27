@@ -7,6 +7,7 @@ import morgan from "morgan"
 
 // ROUTE IMPORTS
 import dashboardRoutes from "./routes/dashboardRoutes";
+import purchaseRoutes from "./routes/purchaseRoutes";
 
 // CONFIGURATIONS
 dotenv.config();
@@ -24,7 +25,8 @@ app.use(cors());
 //     res.send("hello world");
 // });
 
-app.use("/dashboard", dashboardRoutes)
+app.use("/dashboard", dashboardRoutes) // http://localhost:8000/dashboard
+app.use("/purchases", purchaseRoutes) // http://localhost:8000/purchases
 
 // SERVER
 const port = process.env.PORT || 3001;
